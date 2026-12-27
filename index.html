@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple and clean QR code generator.">
+  <title>QR Code Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">QR</span><span>QR Code Generator</span></a>
+    <span class="top-note">Free online tool</span>
+  </header>
+  <main class="main-content">
+    <section class="intro">
+      <p class="eyebrow">QUICK &amp; EASY</p>
+      <h1>Create your QR code</h1>
+      <p class="subtitle">Turn a website link or text into a QR code that you can save and share.</p>
+    </section>
+    <section class="generator-card" aria-label="QR code generator">
+      <div class="form-section">
+        <div class="section-heading"><span class="step-number">1</span><div><h2>Enter your content</h2><p>Paste a link or type any text below.</p></div></div>
+        <label for="input">Text or URL</label>
+        <div class="input-area">
+          <input type="text" id="input" maxlength="1200" placeholder="https://www.example.com" autocomplete="off">
+          <button type="button" id="clear-input" class="clear-button" aria-label="Clear input">×</button>
+        </div>
+        <div class="field-info"><span>Example: website, message or contact link</span><span id="char-count">0 / 1200</span></div>
+        <div class="size-row">
+          <div><label for="size">QR code size</label><select id="size"><option value="200">Small</option><option value="300" selected>Medium</option><option value="500">Large</option></select></div>
+          <p class="size-help">Choose a size for your downloaded QR code.</p>
+        </div>
+        <button type="button" id="generate" class="generate-button">Generate QR Code <span aria-hidden="true">→</span></button>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </div>
+      <div class="result-section">
+        <div class="section-heading"><span class="step-number">2</span><div><h2>Your QR code</h2><p>Your generated code will appear here.</p></div></div>
+        <div class="qr-display" id="result">
+          <div class="placeholder" id="placeholder"><div class="placeholder-icon"><span class="qr-square"></span><span class="qr-square"></span><span class="qr-square"></span><span class="qr-square"></span></div><p>No QR code yet</p><span>Enter your content and click generate.</span></div>
+          <div class="loading" id="loading" hidden><span class="spinner"></span><p>Generating QR code...</p></div>
+          <img id="qrimage" alt="Generated QR code" hidden>
+        </div>
+        <button type="button" id="download" class="download-button" disabled><span aria-hidden="true">↓</span> Download QR Code</button>
+        <p class="download-note">Your QR code will be saved as a PNG image.</p>
+      </div>
+    </section>
+    <p class="privacy-note">Note: QR codes are generated using an online service. Avoid entering passwords or confidential information.</p>
+  </main>
+  <footer><span>QR Code Generator</span><span>Made with HTML, CSS &amp; JavaScript</span></footer>
+</body>
+</html>
